@@ -95,7 +95,11 @@ shopify-insights-platform/
 - PostgreSQL 14+
 - Shopify Partner Account (for API access)
 
-### PostgreSQL Setup (Linux)
+---
+
+### PostgreSQL Setup
+
+#### 🐧 Linux (Ubuntu/Debian)
 
 1. Install PostgreSQL:
 ```bash
@@ -117,7 +121,7 @@ GRANT ALL PRIVILEGES ON DATABASE shopify_insights TO your_username;
 \q
 ```
 
-> **Note:** PostgreSQL is disabled from auto-start by default. To start it manually each time:
+> **Note:** To start PostgreSQL manually each time:
 > ```bash
 > sudo systemctl start postgresql
 > ```
@@ -125,6 +129,49 @@ GRANT ALL PRIVILEGES ON DATABASE shopify_insights TO your_username;
 > ```bash
 > sudo systemctl enable postgresql
 > ```
+
+#### 🪟 Windows
+
+1. Download PostgreSQL from [postgresql.org](https://www.postgresql.org/download/windows/)
+
+2. Run the installer and remember the password you set for the `postgres` user
+
+3. Open **pgAdmin** or **SQL Shell (psql)** from Start Menu
+
+4. Create database and user (in psql):
+```sql
+CREATE USER your_username WITH PASSWORD 'your_password';
+CREATE DATABASE shopify_insights OWNER your_username;
+GRANT ALL PRIVILEGES ON DATABASE shopify_insights TO your_username;
+```
+
+> **Note:** PostgreSQL runs as a Windows service. To manage it:
+> - Open **Services** (Win + R → `services.msc`)
+> - Find **postgresql-x64-14** (or your version)
+> - Right-click to Start/Stop/Set to Manual
+
+#### 🍎 macOS
+
+1. Install PostgreSQL using Homebrew:
+```bash
+brew install postgresql@14
+```
+
+2. Start PostgreSQL:
+```bash
+brew services start postgresql@14
+```
+
+3. Create database and user:
+```bash
+psql postgres
+CREATE USER your_username WITH PASSWORD 'your_password';
+CREATE DATABASE shopify_insights OWNER your_username;
+GRANT ALL PRIVILEGES ON DATABASE shopify_insights TO your_username;
+\q
+```
+
+---
 
 ### Backend Setup
 
@@ -139,10 +186,23 @@ npm install
 ```
 
 3. Configure environment variables:
+
+**Linux/macOS:**
 ```bash
 cp .env.example .env
-# Edit .env with your database URL and Shopify credentials
 ```
+
+**Windows (Command Prompt):**
+```cmd
+copy .env.example .env
+```
+
+**Windows (PowerShell):**
+```powershell
+Copy-Item .env.example .env
+```
+
+Edit `.env` with your database URL and Shopify credentials.
 
 4. Set up the database:
 ```bash
