@@ -93,7 +93,38 @@ shopify-insights-platform/
 ### Prerequisites
 - Node.js 18+ 
 - PostgreSQL 14+
-- Shopify Partner Account (for OAuth)
+- Shopify Partner Account (for API access)
+
+### PostgreSQL Setup (Linux)
+
+1. Install PostgreSQL:
+```bash
+sudo apt update
+sudo apt install postgresql postgresql-contrib
+```
+
+2. Start PostgreSQL service:
+```bash
+sudo systemctl start postgresql
+```
+
+3. Create database and user:
+```bash
+sudo -u postgres psql
+CREATE USER your_username WITH PASSWORD 'your_password';
+CREATE DATABASE shopify_insights OWNER your_username;
+GRANT ALL PRIVILEGES ON DATABASE shopify_insights TO your_username;
+\q
+```
+
+> **Note:** PostgreSQL is disabled from auto-start by default. To start it manually each time:
+> ```bash
+> sudo systemctl start postgresql
+> ```
+> To enable auto-start on boot:
+> ```bash
+> sudo systemctl enable postgresql
+> ```
 
 ### Backend Setup
 
